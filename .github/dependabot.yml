@@ -1,0 +1,48 @@
+# Dependabot opens pull requests that keep the npm packages and the GitHub Actions
+# up to date (plan section 6). A person reviews and merges each one.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    # A fixed time, so the week's pull requests are ready on Monday morning.
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/London
+    # A compromised release is usually withdrawn within a week, so a version must be
+    # 7 days old before it is proposed. Security updates do not wait.
+    cooldown:
+      default-days: 7
+    groups:
+      # One pull request for the safe updates. Each major update gets its own.
+      minor-and-patch:
+        update-types: [minor, patch]
+      # One vulnerability often touches several packages, so the fixes come together.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1 only, so "npm ci" fails with a
+      # newer one. Remove this rule when typescript-eslint supports TypeScript 7.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+      # The types follow the Node.js version in .nvmrc. Update both by hand, together.
+      # Remove this rule if the types no longer need to match .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    # The same time and waiting period as the npm packages.
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/London
+    cooldown:
+      default-days: 7
+    groups:
+      # The workflows use few actions, so all their updates share one pull request.
+      actions:
+        patterns: ["*"]

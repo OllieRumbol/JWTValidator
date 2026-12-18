@@ -3,7 +3,7 @@
 > **What this document is for:** It answers *how will we build it?* It turns the approved requirements in spec.md into a design, and it is agreed before any code is written.
 
 Status: Approved
-Last updated: 2026-10-29
+Last updated: 2026-12-18
 
 ---
 
@@ -372,6 +372,9 @@ The site collects nothing at run time (spec section 6.6.4, item 1).
 | Cookies and storage | No cookies (spec section 6.6.4, item 1), tested in section 7, test 13. React Router's `ScrollRestoration` keeps scroll positions in the browser's `sessionStorage` for the open tab. It holds no personal data and is gone when the tab closes. |
 | Rendering of HTML | The site renders only its own content. No HTML from another source is inserted. |
 | Branch protection | As spec section 4. The required checks are added as section 8 describes. |
+| Dependency updates | `.github/dependabot.yml`. Each Monday at 07:00 London time, Dependabot proposes updates to the npm packages and the GitHub Actions. A version must be 7 days old first. The maintainer reviews and merges each pull request. |
+| Security updates | Dependabot proposes a fix for a vulnerable npm package without the 7-day wait, in one grouped pull request. The maintainer turns this on in the repository settings. |
+| Versions updated by hand | TypeScript 6.1 and later (section 3.5), major versions of `@types/node` (section 2), and the C# example versions in `examples/Directory.Build.props`, because Dependabot needs a project file and the repository has none. |
 
 ---
 
