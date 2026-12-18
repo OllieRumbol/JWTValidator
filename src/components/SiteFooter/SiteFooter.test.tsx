@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { screen, within } from "@testing-library/react";
 import { links } from "@/content/links";
+import { externalLinkName } from "@/test/externalLinkName";
 import { renderRoute } from "@/test/renderRoute";
 
 // A version that does not exist, so the test fails if the footer types the real
@@ -33,7 +34,7 @@ describe("Footer", () => {
     ];
     for (const [label, href] of expected) {
       const link = nav.getByRole("link", {
-        name: `${label}, leaves this site`,
+        name: externalLinkName(label),
       });
       expect(link).toHaveAttribute("href", href);
       expect(link).not.toHaveAttribute("target");

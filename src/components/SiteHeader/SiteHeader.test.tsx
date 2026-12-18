@@ -3,10 +3,11 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { docsPages } from "@/content/docsPages";
 import { links } from "@/content/links";
+import { externalLinkName } from "@/test/externalLinkName";
 import { renderRoute } from "@/test/renderRoute";
 
-// The simulated browser applies no media queries, so the header links and the menu
-// button are both present here. The end-to-end tests check which one shows at each width.
+// The header links show in the wide layout, and the menu button in the phone layout. The
+// end-to-end tests check the real widths.
 
 async function openMenu() {
   const user = userEvent.setup();
@@ -45,10 +46,10 @@ describe("Header", () => {
       "/versions",
     );
     expect(
-      nav.getByRole("link", { name: "NuGet, leaves this site" }),
+      nav.getByRole("link", { name: externalLinkName("NuGet") }),
     ).toHaveAttribute("href", links.nugetPackage);
     expect(
-      nav.getByRole("link", { name: "GitHub, leaves this site" }),
+      nav.getByRole("link", { name: externalLinkName("GitHub") }),
     ).toHaveAttribute("href", links.libraryRepository);
   });
 
@@ -95,7 +96,7 @@ describe("Header", () => {
 // Plan section 7.2, test 3 (spec section 6.1.2, items 2 to 4).
 describe("Menu", () => {
   test("opens from the menu button and moves focus into the panel", async () => {
-    renderRoute("/");
+    renderRoute("/", "phone");
 
     const { menuButton, menu } = await openMenu();
 
@@ -104,7 +105,7 @@ describe("Menu", () => {
   });
 
   test("holds every header link and the docs list", async () => {
-    renderRoute("/");
+    renderRoute("/", "phone");
 
     const { menu } = await openMenu();
 
@@ -119,10 +120,10 @@ describe("Menu", () => {
     );
     expect(nav.getByRole("link", { name: "Versions" })).toBeVisible();
     expect(
-      nav.getByRole("link", { name: "NuGet package, leaves this site" }),
+      nav.getByRole("link", { name: externalLinkName("NuGet package") }),
     ).toHaveAttribute("href", links.nugetPackage);
     expect(
-      nav.getByRole("link", { name: "GitHub, leaves this site" }),
+      nav.getByRole("link", { name: externalLinkName("GitHub") }),
     ).toHaveAttribute("href", links.libraryRepository);
     expect(nav.getByRole("list", { name: "Guides" })).toBeVisible();
     expect(nav.getByRole("link", { name: "Validator" })).toHaveAttribute(
@@ -132,7 +133,7 @@ describe("Menu", () => {
   });
 
   test("closes when the reader selects a link, and shows that page", async () => {
-    const router = renderRoute("/");
+    const router = renderRoute("/", "phone");
     const { user, menuButton, menu } = await openMenu();
 
     await user.click(within(menu).getByRole("link", { name: "Versions" }));
@@ -142,7 +143,7 @@ describe("Menu", () => {
   });
 
   test("Docs opens the first docs page and closes the menu", async () => {
-    const router = renderRoute("/");
+    const router = renderRoute("/", "phone");
     const { user, menuButton, menu } = await openMenu();
 
     await user.click(within(menu).getByRole("link", { name: "Docs" }));
@@ -152,7 +153,7 @@ describe("Menu", () => {
   });
 
   test("closes on the close button", async () => {
-    renderRoute("/");
+    renderRoute("/", "phone");
     const { user, menuButton, menu } = await openMenu();
 
     await user.click(within(menu).getByRole("button", { name: "Close menu" }));
@@ -161,7 +162,7 @@ describe("Menu", () => {
   });
 
   test("closes on Escape", async () => {
-    renderRoute("/");
+    renderRoute("/", "phone");
     const { user, menuButton } = await openMenu();
 
     await user.keyboard("{Escape}");
@@ -170,7 +171,7 @@ describe("Menu", () => {
   });
 
   test("closes when the reader selects outside the panel", async () => {
-    renderRoute("/");
+    renderRoute("/", "phone");
     const { user, menuButton } = await openMenu();
 
     // The backdrop is hidden from screen readers, so it has no role to find it by.
