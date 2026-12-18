@@ -55,7 +55,7 @@ The site has no secrets and no environment-specific settings.
 | Library and repository links | nuget.org package page, library repository, site repository, licence | `src/content/links.ts` | One place for every external link. |
 | Latest library version | From the newest entry in `src/content/versions.ts` | Computed | The footer reads it (spec section 6.1.2, item 6). It is never typed twice. |
 | Node version | 26, the current LTS ("Lithium") | `.nvmrc`. The workflows read it with `node-version-file`. `package.json` `engines` says `>=26`, and `@types/node` follows the same major version. | One place that the pipeline reads. A move to a new LTS is a small change, checked at each release. |
-| Package version for the examples | A pre-release of 2.0.0 (`2.0.0-beta.1`), then `2.0.0` | `examples/Directory.Build.props` | Section 3.5, "Example compilation". |
+| Package version for the examples | The latest released version, now `2.0.1` | `examples/Directory.Build.props` | Section 3.5, "Example compilation". |
 | Size limits | As spec section 6.6.2 sets them | `scripts/check-size.mjs` and the end-to-end tests | How each is measured: section 7.1, "Sizes". |
 | Build manifest | `build.manifest: true` | `vite.config.ts` | `scripts/check-size.mjs` reads it to find the files each route loads. |
 | TypeScript compiler options | `target` `ES2022`, `module` `ESNext`, `moduleResolution` `bundler`, `jsx` `react-jsx`, `strict` on, and `paths` `{"@/*": ["./src/*"]}` without `baseUrl` | `tsconfig.json` | TypeScript 6.0 reports `target` `ES5`, `moduleResolution` `node` and `baseUrl` as deprecated, and spec section 6.1.12, item 3 forbids deprecated interfaces. So no `ignoreDeprecations` either. |

@@ -3,7 +3,7 @@
      file, because MSBuild looks for it in the folders above the project. -->
 <Project>
   <PropertyGroup>
-    <JWTValidatorVersion>2.0.0</JWTValidatorVersion>
+    <JWTValidatorVersion>2.0.1</JWTValidatorVersion>
     <!-- Only for examples whose file name starts with "di-" (spec section 6.1.3, item 6). -->
     <DependencyInjectionVersion>10.0.14</DependencyInjectionVersion>
   </PropertyGroup>

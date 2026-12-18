@@ -87,7 +87,12 @@ const ChangesList = ({ changes }: { changes: string[] }) => (
       margin: 0,
       paddingLeft: "22px",
       color: theme.tokens.bodyText,
-      "& code": { fontFamily: theme.tokens.fontMono, fontSize: "15px" },
+      "& code": {
+        fontFamily: theme.tokens.fontMono,
+        fontSize: "15px",
+        // A long package name wraps on a narrow screen.
+        overflowWrap: "anywhere",
+      },
     })}
   >
     {changes.map((change) => (

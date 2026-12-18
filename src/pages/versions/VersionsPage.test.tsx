@@ -21,7 +21,14 @@ describe("Versions", () => {
     const numbers = list
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
-    expect(numbers).toEqual(["2.0.0", "1.0.3", "1.0.2", "1.0.1", "1.0.0"]);
+    expect(numbers).toEqual([
+      "2.0.1",
+      "2.0.0",
+      "1.0.3",
+      "1.0.2",
+      "1.0.1",
+      "1.0.0",
+    ]);
     expect(list.queryByText("1.0.4")).toBeNull();
     expect(list.queryByText("1.0.5")).toBeNull();
   });
@@ -69,7 +76,7 @@ describe("Versions", () => {
   test("gives no other version breaking changes or a migration guide link", async () => {
     const list = await renderVersions();
 
-    for (const version of ["1.0.3", "1.0.2", "1.0.1", "1.0.0"]) {
+    for (const version of ["2.0.1", "1.0.3", "1.0.2", "1.0.1", "1.0.0"]) {
       const entry = within(list.getByRole("article", { name: version }));
       expect(entry.queryByRole("heading", { level: 3 })).toBeNull();
       expect(entry.queryByRole("link")).toBeNull();
