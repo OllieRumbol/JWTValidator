@@ -61,9 +61,9 @@ describe("docs page layout", () => {
     async (slug) => {
       renderRoute(`/docs/${slug}`);
 
-      const onThisPage = (
-        await screen.findAllByRole("navigation", { name: "On this page" })
-      )[0];
+      const onThisPage = await screen.findByRole("navigation", {
+        name: "On this page",
+      });
       const links = within(onThisPage).getAllByRole("link");
       expect(links.length).toBeGreaterThan(0);
       for (const link of links) {
@@ -160,9 +160,8 @@ describe("section addresses", () => {
     const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
     const router = renderRoute("/docs/validator");
 
-    // The simulated browser shows both forms, so this takes the first.
     const onThisPage = within(
-      (await screen.findAllByRole("navigation", { name: "On this page" }))[0],
+      await screen.findByRole("navigation", { name: "On this page" }),
     );
     await user.click(onThisPage.getByRole("link", { name: "Reference" }));
 
