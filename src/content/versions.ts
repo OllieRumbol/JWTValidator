@@ -14,9 +14,20 @@ export type Version = {
 
 export const versions: Version[] = [
   {
+    version: "2.0.1",
+    published: "17 December 2026",
+    status: "Latest",
+    summary: "A security fix for a package that the library depends on.",
+    changes: [
+      "Security fix: the package now depends on `Microsoft.Bcl.Cryptography` 10.0.16. Version 2.0.0 brought in 10.0.2 through the Microsoft IdentityModel packages, and that version has a known high severity vulnerability (CVE-2026-128145, GHSA-jhxf-6qff-p2jg).",
+      "A clearer package description, and a README that links to the documentation site.",
+      "The library's C# code has not changed.",
+    ],
+  },
+  {
     version: "2.0.0",
     published: "25 October 2026",
-    status: "Latest",
+    status: "Previous",
     summary:
       "Brings the library up to date for .NET 10. No class or method names changed, but six changes can affect your code.",
     breakingChanges: [

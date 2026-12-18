@@ -127,6 +127,21 @@ describe("Home", () => {
     ).toHaveAttribute("href", MIGRATION_GUIDE_PATH);
   });
 
+  test("says that 2.0.1 fixes a vulnerability and links to the Versions page", async () => {
+    await renderHome();
+
+    const section = within(
+      screen.getByRole("region", { name: "Same names. Safer behaviour." }),
+    );
+    expect(
+      section.getByText(/^2\.0\.1 fixes a known vulnerability/),
+    ).toBeVisible();
+    expect(section.getByRole("link", { name: "Versions" })).toHaveAttribute(
+      "href",
+      "/versions",
+    );
+  });
+
   test("shows the author card and Why I built this", async () => {
     await renderHome();
 

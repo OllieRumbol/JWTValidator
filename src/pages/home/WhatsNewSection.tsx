@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
 import { Link as RouterLink } from "react-router";
 import { primaryLinkStyle } from "@/app/theme";
 import { MIGRATION_GUIDE_PATH } from "@/content/docsPages";
@@ -36,7 +37,8 @@ const changes: { name: ReactNode; whatToDo: string }[] = [
   },
 ];
 
-// What is new in 2.0.0, with a link to the migration guide (spec section 6.1.7, item 4).
+// What is new in 2.0.0, with a link to the migration guide, and the security fix in
+// 2.0.1, with a link to the Versions page (spec section 6.1.7, item 4).
 const WhatsNewSection = () => {
   return (
     <Box
@@ -100,6 +102,20 @@ const WhatsNewSection = () => {
             })}
           >
             Read the migration guide
+          </Box>
+          <Box
+            component="p"
+            sx={(theme) => ({
+              margin: "20px 0 0",
+              color: theme.tokens.whatsNew.text,
+            })}
+          >
+            2.0.1 fixes a known vulnerability in a package that the library
+            depends on. See{" "}
+            <Link component={RouterLink} to="/versions">
+              Versions
+            </Link>
+            .
           </Box>
         </Box>
         <Box

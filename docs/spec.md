@@ -29,6 +29,7 @@ This project brings the site up to date for version 2.0.0 of the library, and ma
   | 1.0.3 | 8 November 2022 | Yes |
   | 2.0.0-beta.1 | 24 October 2026 | Yes. A pre-release. |
   | 2.0.0 | 25 October 2026 | Yes |
+  | 2.0.1 | 17 December 2026 | Yes |
 
 * **Version 2.0.0.** Version 2.0.0 is released, with the tag `v2.0.0` in the library repository. Version 2.0.0 adds no features and renames nothing. It changes behaviour only:
   1. .NET 10 only. .NET 6, 7, 8 and 9 are no longer supported.
@@ -50,7 +51,7 @@ This project brings the site up to date for version 2.0.0 of the library, and ma
 
 ### Goals
 
-1. The site documents version 2.0.0 of the library. Every fact agrees with the library README and the release notes for 2.0.0, and every code example compiles against 2.0.0.
+1. The site documents version 2.0.0 of the library. Every fact agrees with the library README and the release notes for 2.0.0, and every code example compiles against the latest released version.
 2. A reader who uses version 1.x can upgrade to 2.0.0 with the site alone.
 3. Every page works on a screen 320 pixels wide, and every page and menu item can be reached on a touch screen.
 4. The site meets the performance targets in section 6.6.2.
@@ -208,7 +209,7 @@ This project brings the site up to date for version 2.0.0 of the library, and ma
 3. Each public method SHALL be documented with a summary, its signatures, its parameters, its return value, and when it throws or returns `false`.
 4. WHEN a method's behaviour changed in 2.0.0, its documentation SHALL include a "Changed in 2.0.0" note that links to the migration guide. This applies at least to `WhenDoesJWTExpire`, `HasJWTExpired`, `IsEmpty`, `Print`, `ContainsKeyAndValue`, `ContainsValueInList` and `WithSigningKeyFromSecret`.
 5. Every fact SHALL agree with the library README and the package release notes at tag `v2.0.0`. Where the site gives more detail, it SHALL NOT contradict them. Each topic is checked against them, one by one.
-6. Every C# example SHALL compile when placed in a .NET 10 console application with the package installed. Before 2.0.0 is released, the examples SHALL compile against a pre-release of 2.0.0. After the release, they SHALL compile against 2.0.0. Examples MAY use placeholder values, for example `"your-client-id"`. A dependency injection example MAY also reference `Microsoft.Extensions.DependencyInjection`, and no example may reference any other package.
+6. Every C# example SHALL compile when placed in a .NET 10 console application with the package installed. Before 2.0.0 is released, the examples SHALL compile against a pre-release of 2.0.0. After the release, they SHALL compile against the latest released version. Examples MAY use placeholder values, for example `"your-client-id"`. A dependency injection example MAY also reference `Microsoft.Extensions.DependencyInjection`, and no example may reference any other package.
 7. Every example that uses a secret SHALL use a secret long enough for its algorithm (section 2). The one exception is the migration guide's 1.0.3 code for the minimum secret length, which shows a short secret that 2.0.0 no longer validates. It SHALL be labelled as 1.0.3 code.
 8. Snippets that are not C#, such as project file XML and shell commands, are not compiled. Each SHALL be labelled with its language.
 
@@ -241,7 +242,7 @@ This project brings the site up to date for version 2.0.0 of the library, and ma
 1. Home SHALL say what the library does, in one or two sentences.
 2. Home SHALL show the install command and a short example that compiles (section 6.1.3, item 6), in two versions: a token from an OpenID Connect provider, shown first because it is the library's main use, and a token signed with a secret. The reader SHALL switch between them with tabs that work with the mouse, touch and the keyboard, including the arrow keys.
 3. Home SHALL describe the four parts of the library: the options builder, the validator, the expiry checker and the dictionary extensions. Each SHALL link to its documentation.
-4. Home SHALL say what is new in the latest version, and link to the migration guide.
+4. Home SHALL say what is new in the latest major version, and link to the migration guide. WHEN a later version fixes a security problem, Home SHALL say so in one sentence that links to the Versions page.
 5. Home SHALL have one personal section about why the library was built.
 6. Home SHALL state the licence and link to it.
 
@@ -333,7 +334,8 @@ This project brings the site up to date for version 2.0.0 of the library, and ma
 
 | Version | Status | Notes |
 | --- | --- | --- |
-| 2.0.0 | `Latest` | Lists the six breaking changes and links to the migration guide. |
+| 2.0.1 | `Latest` | Fixes a known vulnerability in a package that the library depends on. |
+| 2.0.0 | `Previous` | Lists the six breaking changes and links to the migration guide. |
 | 1.0.3 | `Previous` | Added the expiry checker. |
 | 1.0.2 | `Previous` | Made the builder strict and nested. |
 | 1.0.1 | `Previous` | Fixed the package dependencies. |
@@ -440,6 +442,8 @@ On 2026-10-24, after the planning review, the maintainer approved these changes:
 * Section 6.6.2: how the script size and the transfer size are measured.
 * Section 6.2: worked examples for `#/docs`, the section link and the tabs.
 
+On 2026-12-18, after version 2.0.1 was released, the maintainer approved these changes: the examples compile against the latest released version (section 6.1.3, item 6), and Home mentions a later security fix in one sentence (section 6.1.7, item 4).
+
 ---
 
 ## 8. Assumptions
@@ -458,7 +462,7 @@ On 2026-10-24, after the planning review, the maintainer approved these changes:
 * Every page in section 6.1.1 exists, and every address in section 6.2.1 gives the result in that table.
 * Every row in sections 6.2.2 and 6.2.3 behaves as described.
 * The documentation covers every topic in section 6.1.3, and describes version 2.0.0 only.
-* Every C# example compiles against 2.0.0 in a .NET 10 console application.
+* Every C# example compiles against the latest released version in a .NET 10 console application.
 * Every fact agrees with the library README and the release notes at tag `v2.0.0`.
 * The Versions page matches section 6.2.4, and lists no unreleased version.
 * The automated accessibility check finds no violations on any page. Lighthouse gives the four pages in section 6.6.1, item 3 an accessibility score of 100. The keyboard check passes.

@@ -5,6 +5,7 @@ import { latestVersion, versions } from "./versions";
 describe("versions", () => {
   test("lists only the released versions, newest first", () => {
     expect(versions.map((version) => version.version)).toEqual([
+      "2.0.1",
       "2.0.0",
       "1.0.3",
       "1.0.2",
@@ -20,7 +21,8 @@ describe("versions", () => {
       published,
     ]);
     expect(rows).toEqual([
-      ["2.0.0", "Latest", "25 October 2026"],
+      ["2.0.1", "Latest", "17 December 2026"],
+      ["2.0.0", "Previous", "25 October 2026"],
       ["1.0.3", "Previous", "8 November 2022"],
       ["1.0.2", "Previous", "19 September 2022"],
       ["1.0.1", "Previous", "10 September 2022"],
@@ -31,7 +33,7 @@ describe("versions", () => {
   test("marks only the newest version as Latest", () => {
     const latest = versions.filter((version) => version.status === "Latest");
     expect(latest).toEqual([versions[0]]);
-    expect(latestVersion).toBe("2.0.0");
+    expect(latestVersion).toBe("2.0.1");
   });
 
   test("gives every version a summary and at least one change", () => {
